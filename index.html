@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10243a"><link rel="manifest" href="manifest.json">
+  <title>Catatan Servis HP</title><link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header><div><h1>Catatan Servis HP</h1><small id="connection">Memeriksa koneksi…</small></div><button id="logout" class="secondary hidden">Keluar</button></header>
+<main>
+<section id="setup" class="panel hidden">
+  <h2>Pengaturan koneksi</h2><p>Masukkan URL project dan anon key Supabase. Pengaturan ini disimpan di perangkat ini.</p>
+  <label>Supabase Project URL<input id="supabaseUrl" placeholder="https://xxxx.supabase.co"></label>
+  <label>Supabase anon key<textarea id="supabaseKey" rows="3" placeholder="eyJ..."></textarea></label>
+  <button id="saveConfig">Simpan pengaturan</button>
+</section>
+<section id="login" class="panel hidden">
+  <h2>Masuk akun</h2><label>Email<input id="email" type="email" autocomplete="username"></label>
+  <label>Password<input id="password" type="password" autocomplete="current-password"></label>
+  <button id="loginBtn">Masuk</button><p class="hint">Login pertama kali memerlukan internet. Sesi yang sudah tersimpan dapat digunakan untuk membuka aplikasi saat offline.</p>
+</section>
+<section id="app" class="hidden">
+  <div class="toolbar"><div><b id="who"></b><small id="role"></small></div><span id="syncStatus">Belum tersinkron</span></div>
+  <nav><button data-tab="entry">Catat servis</button><button data-tab="records" class="secondary">Daftar catatan</button><button data-tab="admin" class="secondary" id="adminTab">Pengaturan admin</button></nav>
+  <section id="entry" class="panel">
+    <h2 id="formTitle">Catatan servis baru</h2><form id="recordForm">
+      <input type="hidden" id="recordId">
+      <div class="fields">
+        <label>Tanggal<input id="date" type="date" required></label>
+        <label>Unit/Type<input id="unit" required></label>
+        <fieldset><legend>Toko (bisa pilih beberapa)</legend>
+          <label class="check"><input type="checkbox" name="shop" value="ternatecom"> Ternatecom</label>
+          <label class="check"><input type="checkbox" name="shop" value="Maharani"> Maharani</label>
+          <label class="check"><input type="checkbox" name="shop" value="malut gadget"> Malut Gadget</label>
+          <label class="check"><input type="checkbox" name="shop" value="tiptop"> Tiptop</label>
+          <label class="check"><input type="checkbox" name="shop" value="lainnya"> Toko lainnya</label>
+        </fieldset>
+        <label>Nama toko lainnya<input id="otherShop"></label>
+        <label>Pembayaran toko (tidak dihitung)<input id="shopPayment"></label>
+        <fieldset><legend>Teknisi</legend>
+          <label class="check"><input type="checkbox" name="tech" value="ramadhan"> Ramadhan</label>
+          <label class="check"><input type="checkbox" name="tech" value="papa Arsya"> Papa Arsya</label>
+        </fieldset>
+        <label>Tanda jadi (tidak dihitung)<input id="deposit" inputmode="decimal"></label>
+        <label>Free aksesoris<input id="accessories"></label>
+        <label>Jasa/Tarif (tidak dihitung)<input id="serviceFee" inputmode="decimal"></label>
+        <label>Jasa Bersih<input id="cleanFee" inputmode="decimal"></label>
+        <label>Pembayaran<select id="payment"><option>Tunai</option><option>Transfer</option><option>Qris</option></select></label>
+        <label>Pekerjaan<input id="work"></label>
+      </div>
+      <div class="actions"><button type="submit" id="saveRecord">Simpan catatan</button><button type="button" id="resetForm" class="secondary">Kosongkan</button></div>
+    </form>
+  </section>
+  <section id="records" class="panel hidden"><div class="row"><h2>Daftar catatan</h2><input id="monthFilter" type="month"></div><div id="totals"></div><div id="recordList"></div></section>
+  <section id="admin" class="panel hidden">
+<h2>Manajemen akun</h2><p id="accountPolicy" class="hint"></p>
+<form id="accountForm"><div class="fields">
+<label>Nama pengguna<input id="newName" required></label>
+<label>Email<input id="newEmail" type="email" required></label>
+<label>Password awal<input id="newPassword" type="password" minlength="8" required></label>
+<label>Peran<select id="newRole"><option value="technician">Teknisi</option><option value="admin">Admin</option></select></label>
+</div><fieldset><legend>Izin</legend>
+<label class="check"><input type="checkbox" id="permCreate" checked> Tambah catatan</label>
+<label class="check"><input type="checkbox" id="permEdit"> Edit catatan</label>
+<label class="check"><input type="checkbox" id="permDelete"> Hapus catatan</label>
+</fieldset><button type="submit">Buat akun</button></form>
+<h3>Daftar akun</h3><div id="accountList">Memuat akun…</div><div id="userInfo" class="hint"></div></section>
+</section>
+</main><div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
